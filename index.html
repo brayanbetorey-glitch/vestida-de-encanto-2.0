@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vestida de Encanto – Accesorios Artesanales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream:      #faf7fb;
+      --light-bg:   #f3eef6;
+      --blush:      #d4b8d8;
+      --mauve:      #b48ab9;
+      --purple:     #8a5a92;
+      --deep:       #5a3060;
+      --darkest:    #3a1e3e;
+      --text:       #3a1e3e;
+      --light-text: #8a6d8e;
+      --border:     #ddd0e0;
+      --warm-white: #f6f0f8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.9rem 4rem;
+      background: rgba(250,247,251,0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow .3s;
+    }
+    nav.scrolled { box-shadow: 0 4px 30px rgba(90,48,96,.09); }
+    .nav-logo img { height: 56px; width: auto; display: block; }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a { font-size: .76rem; letter-spacing: .15em; text-transform: uppercase; color: var(--light-text); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--purple); }
+    .nav-cta { background: var(--deep) !important; color: var(--cream) !important; padding: .5rem 1.4rem !important; border-radius: 2px; }
+    .nav-cta:hover { background: var(--purple) !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--deep); }
+    .mobile-menu { display: none; position: fixed; inset: 0; background: var(--cream); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--deep); text-decoration: none; }
+    .mobile-menu .close-btn { position: absolute; top: 1.5rem; right: 2rem; font-size: 2rem; cursor: pointer; background: none; border: none; color: var(--deep); }
+
+    /* ── HERO ── */
+    .hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 0 4rem; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 65% 75% at 80% 50%, #d4b8d820 0%, transparent 65%), radial-gradient(ellipse 40% 55% at 15% 80%, #b48ab910 0%, transparent 55%), var(--cream); }
+    .hero-deco { position: absolute; right: -100px; top: 50%; transform: translateY(-50%); width: 580px; height: 580px; border-radius: 50%; background: linear-gradient(135deg, var(--blush) 0%, var(--mauve) 100%); opacity: .13; }
+    .hero-deco-2 { position: absolute; right: 150px; top: 8%; width: 210px; height: 210px; border-radius: 50%; border: 1.5px solid var(--blush); opacity: .45; }
+    .hero-deco-3 { position: absolute; right: 90px; bottom: 10%; width: 120px; height: 120px; border-radius: 50%; border: 1.5px solid var(--mauve); opacity: .25; }
+    .hero-content { position: relative; max-width: 620px; animation: fadeUp .9s ease both; }
+    .hero-tag { display: inline-block; font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--purple); border: 1px solid var(--mauve); padding: .35rem 1rem; margin-bottom: 1.8rem; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem,7vw,5.5rem); font-weight: 300; line-height: 1.05; color: var(--deep); margin-bottom: 1.4rem; }
+    .hero h1 em { font-style: italic; color: var(--purple); }
+    .hero p { font-size: .98rem; line-height: 1.85; color: var(--light-text); max-width: 460px; margin-bottom: 2.6rem; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary { background: var(--deep); color: var(--cream); padding: .85rem 2.4rem; font-family: 'Jost', sans-serif; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; border: none; cursor: pointer; text-decoration: none; display: inline-block; transition: background .25s, transform .2s; }
+    .btn-primary:hover { background: var(--purple); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--deep); padding: .85rem 2.4rem; font-family: 'Jost', sans-serif; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; border: 1px solid var(--deep); cursor: pointer; text-decoration: none; display: inline-block; transition: all .25s; }
+    .btn-outline:hover { background: var(--deep); color: var(--cream); }
+
+    /* ── STRIP ── */
+    .strip { background: var(--deep); color: var(--cream); display: flex; align-items: center; justify-content: center; gap: 3rem; padding: .85rem 2rem; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; }
+    .strip span { opacity: .75; }
+    .strip-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--blush); opacity: .6; flex-shrink: 0; }
+
+    /* ── SECTIONS ── */
+    section { padding: 7rem 4rem; }
+    .section-label { font-size: .68rem; letter-spacing: .24em; text-transform: uppercase; color: var(--purple); margin-bottom: 1rem; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem,4vw,3.2rem); font-weight: 300; color: var(--deep); line-height: 1.15; margin-bottom: 1.2rem; }
+    .section-title em { font-style: italic; color: var(--purple); }
+    .section-subtitle { font-size: .92rem; line-height: 1.85; color: var(--light-text); max-width: 520px; }
+
+    /* ── ABOUT ── */
+    #nosotros { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; background: var(--warm-white); }
+    .about-image-wrap { position: relative; }
+    .about-img-placeholder { width: 100%; aspect-ratio: 4/5; background: linear-gradient(145deg,#e8d8ec 0%,#c9a8ce 100%); display: flex; align-items: center; justify-content: center; }
+    .about-logo-center { width: 55%; opacity: .35; }
+    .about-deco-frame { position: absolute; top: -20px; left: -20px; right: 20px; bottom: 20px; border: 1px solid var(--blush); z-index: 0; pointer-events: none; }
+    .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+    .feat { padding: 1.2rem; border-left: 2px solid var(--blush); }
+    .feat h4 { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--deep); margin-bottom: .3rem; }
+    .feat p { font-size: .82rem; color: var(--light-text); line-height: 1.65; }
+
+    /* ── PRODUCTS ── */
+    #productos { background: var(--cream); }
+    .products-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1rem; }
+    .products-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; }
+    .product-card { cursor: pointer; transition: transform .3s; }
+    .product-card:hover { transform: translateY(-6px); }
+    .product-img { width: 100%; aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .product-img svg { opacity: .25; width: 50px; }
+    .product-badge { position: absolute; top: 12px; left: 12px; background: var(--deep); color: var(--cream); font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; padding: .3rem .7rem; }
+    .sale-badge { background: var(--purple); }
+    .product-info { padding: 1rem 0 .5rem; }
+    .product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; color: var(--deep); }
+    .product-type { font-size: .72rem; color: var(--light-text); letter-spacing: .1em; text-transform: uppercase; margin: .2rem 0; }
+    .product-price { font-size: .9rem; color: var(--purple); font-weight: 500; }
+    .product-price s { color: var(--light-text); font-weight: 300; font-size: .82rem; margin-right: .4rem; }
+
+    /* ── CUIDADOS ── */
+    #servicio { background: var(--warm-white); }
+    .care-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 3rem; }
+    .care-card { background: var(--cream); padding: 2.5rem 2rem; border-top: 3px solid var(--blush); transition: border-color .25s; }
+    .care-card:hover { border-color: var(--purple); }
+    .care-icon { width: 44px; height: 44px; border-radius: 50%; background: #e8d8ec; display: flex; align-items: center; justify-content: center; margin-bottom: 1.4rem; }
+    .care-icon svg { width: 22px; color: var(--deep); }
+    .care-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: var(--deep); margin-bottom: .7rem; }
+    .care-card p { font-size: .88rem; color: var(--light-text); line-height: 1.75; }
+
+    /* ── FAQ ── */
+    #faq { background: var(--cream); }
+    .faq-wrap { max-width: 750px; margin: 3rem auto 0; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q { width: 100%; text-align: left; background: none; border: none; padding: 1.4rem 0; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--deep); }
+    .faq-q span { color: var(--purple); font-size: 1.4rem; transition: transform .3s; }
+    .faq-q.open span { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+    .faq-a p { padding: 0 0 1.4rem; font-size: .9rem; color: var(--light-text); line-height: 1.8; }
+
+    /* ── ENVÍOS ── */
+    #envios { background: var(--deep); color: var(--cream); }
+    #envios .section-label { color: var(--blush); }
+    #envios .section-title { color: var(--cream); }
+    #envios .section-subtitle { color: rgba(255,255,255,.62); }
+    .shipping-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 3rem; }
+    .ship-card { border: 1px solid rgba(255,255,255,.12); padding: 2.2rem; transition: border-color .25s, background .25s; }
+    .ship-card:hover { border-color: var(--blush); background: rgba(255,255,255,.04); }
+    .ship-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 300; color: var(--blush); opacity: .4; line-height: 1; margin-bottom: .8rem; }
+    .ship-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; margin-bottom: .6rem; color: var(--cream); }
+    .ship-card p { font-size: .85rem; color: rgba(255,255,255,.6); line-height: 1.7; }
+
+    /* ── GARANTÍA ── */
+    .guarantee-banner { background: linear-gradient(120deg,#e8d8ec 0%,#d4b8d8 100%); padding: 4.5rem 4rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .guarantee-banner p { color: var(--deep); opacity: .75; max-width: 500px; font-size: .95rem; line-height: 1.75; }
+
+    /* ── SEGUIMIENTO ── */
+    #seguimiento { background: var(--warm-white); }
+    .track-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; margin-top: 3.5rem; position: relative; }
+    .track-steps::before { content: ''; position: absolute; top: 22px; left: 12.5%; right: 12.5%; height: 1px; background: var(--border); }
+    .track-step { text-align: center; }
+    .track-dot { width: 46px; height: 46px; border-radius: 50%; background: var(--cream); border: 2px solid var(--blush); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--purple); position: relative; z-index: 1; }
+    .track-step h4 { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--deep); margin-bottom: .4rem; }
+    .track-step p { font-size: .8rem; color: var(--light-text); line-height: 1.6; }
+
+    /* ── PAGOS ── */
+    #pagos { background: var(--cream); }
+    .payment-methods { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+    .pay-pill { background: var(--warm-white); border: 1px solid var(--border); padding: .7rem 1.6rem; font-size: .82rem; letter-spacing: .08em; color: var(--deep); display: flex; align-items: center; gap: .5rem; }
+    .pay-pill::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--purple); }
+
+    /* ── CONTACTO ── */
+    #contacto { background: var(--warm-white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; margin-top: 3rem; }
+    .contact-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--deep); margin-bottom: .5rem; }
+    .contact-info p { font-size: .88rem; color: var(--light-text); line-height: 1.75; margin-bottom: 1.5rem; }
+    .contact-detail { display: flex; gap: .8rem; align-items: flex-start; margin-bottom: 1rem; }
+    .contact-detail-icon { width: 36px; height: 36px; flex-shrink: 0; background: #e8d8ec; display: flex; align-items: center; justify-content: center; }
+    .contact-detail-icon svg { width: 16px; }
+    .contact-detail p { margin-bottom: 0; font-size: .85rem; }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-field { display: flex; flex-direction: column; gap: .4rem; }
+    .form-field label { font-size: .7rem; letter-spacing: .13em; text-transform: uppercase; color: var(--light-text); }
+    .form-field input, .form-field textarea, .form-field select { background: var(--cream); border: 1px solid var(--border); padding: .8rem 1rem; font-family: 'Jost', sans-serif; font-size: .88rem; color: var(--text); outline: none; transition: border-color .2s; resize: none; }
+    .form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--mauve); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--darkest); color: rgba(255,255,255,.62); padding: 5rem 4rem 2rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .footer-logo { height: 54px; width: auto; filter: brightness(0) invert(1); opacity: .85; margin-bottom: 1rem; display: block; }
+    .footer-brand p { font-size: .85rem; line-height: 1.75; max-width: 280px; }
+    footer h4 { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: #fff; margin-bottom: 1.2rem; letter-spacing: .04em; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+    .footer-links a { font-size: .83rem; color: rgba(255,255,255,.5); text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--blush); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-size: .78rem; }
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .footer-legal a { font-size: .75rem; color: rgba(255,255,255,.38); text-decoration: none; transition: color .2s; }
+    .footer-legal a:hover { color: var(--blush); }
+
+    /* ── MODALS ── */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(58,30,62,.52); backdrop-filter: blur(4px); z-index: 200; align-items: center; justify-content: center; padding: 1rem; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: var(--cream); max-width: 640px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 3rem; position: relative; animation: fadeUp .35s ease; }
+    .modal-close { position: absolute; top: 1.2rem; right: 1.5rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--light-text); }
+    .modal h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--deep); margin-bottom: 1.2rem; }
+    .modal p, .modal li { font-size: .88rem; color: var(--light-text); line-height: 1.8; margin-bottom: .6rem; }
+    .modal ul { padding-left: 1.2rem; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      nav { padding: 1rem 2rem; } section { padding: 5rem 2rem; } .hero { padding: 0 2rem; }
+      .products-grid { grid-template-columns: repeat(2,1fr); } #nosotros { grid-template-columns: 1fr; gap: 3rem; }
+      .shipping-grid { grid-template-columns: 1fr 1fr; } .track-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .track-steps::before { display: none; } .footer-grid { grid-template-columns: 1fr 1fr; } .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: .9rem 1.5rem; } .nav-links { display: none; } .hamburger { display: flex; }
+      section { padding: 4rem 1.5rem; } .hero { padding: 0 1.5rem; min-height: 90vh; }
+      .hero-deco, .hero-deco-2, .hero-deco-3 { display: none; }
+      .products-grid { grid-template-columns: 1fr 1fr; gap: 1rem; } .care-grid { grid-template-columns: 1fr; }
+      .shipping-grid { grid-template-columns: 1fr; } .track-steps { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; } .strip { gap: 1rem; font-size: .62rem; }
+      .guarantee-banner { flex-direction: column; padding: 2.5rem 1.5rem; } .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#inicio" class="nav-logo"><img src="logo.png" alt="Vestida de Encanto" /></a>
+  <ul class="nav-links">
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#servicio">Cuidados</a></li>
+    <li><a href="#faq">Preguntas</a></li>
+    <li><a href="#envios">Envíos</a></li>
+    <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+  </ul>
+  <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-btn" id="closeMenuBtn">✕</button>
+  <a href="#nosotros" class="mob-link">Nosotros</a>
+  <a href="#productos" class="mob-link">Productos</a>
+  <a href="#servicio" class="mob-link">Cuidados</a>
+  <a href="#faq" class="mob-link">Preguntas</a>
+  <a href="#envios" class="mob-link">Envíos</a>
+  <a href="#contacto" class="mob-link">Contacto</a>
+</div>
+
+<section id="inicio" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-deco"></div><div class="hero-deco-2"></div><div class="hero-deco-3"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Accesorios Artesanales · Bogotá, Colombia</div>
+    <h1>Cada pieza<br>cuenta una <em>historia</em></h1>
+    <p>Creamos aretes, anillos, pulseras y complementos únicos en resina y mostacilla, inspirados en la belleza natural. Detalles que resaltan tu esencia.</p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-primary">Ver Colección</a>
+      <a href="#nosotros" class="btn-outline">Nuestra Historia</a>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <span>Envíos a todo Colombia</span><div class="strip-dot"></div>
+  <span>Hecho a mano con amor</span><div class="strip-dot"></div>
+  <span>Garantía 6 meses</span><div class="strip-dot"></div>
+  <span>Pago seguro</span>
+</div>
+
+<section id="nosotros">
+  <div class="about-image-wrap reveal">
+    <div class="about-img-placeholder">
+      <img src="logo.png" alt="Vestida de Encanto" class="about-logo-center" />
+    </div>
+    <div class="about-deco-frame"></div>
+  </div>
+  <div class="reveal">
+    <p class="section-label">Quiénes somos</p>
+    <h2 class="section-title">Más que accesorios,<br><em>una forma de expresión</em></h2>
+    <p class="section-subtitle">Vestida de Encanto es una marca de accesorios artesanales hechos a mano que celebra la feminidad en cada detalle. Elaboramos piezas únicas con dedicación, usando resina, mostacilla y materiales cuidadosamente seleccionados.</p>
+    <div class="about-features">
+      <div class="feat"><h4>100% Artesanal</h4><p>Cada pieza es única, creada a mano con dedicación y amor.</p></div>
+      <div class="feat"><h4>Materiales Premium</h4><p>Resina, mostacilla y detalles en bronce cuidadosamente elegidos.</p></div>
+      <div class="feat"><h4>Diseño Original</h4><p>Inspirados en la belleza natural para resaltar tu esencia.</p></div>
+      <div class="feat"><h4>Garantía Real</h4><p>Respaldamos cada pieza con 6 meses de garantía por fabricación.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="productos">
+  <div class="products-header">
+    <div class="reveal"><p class="section-label">Nuestras Piezas</p><h2 class="section-title">La <em>colección</em></h2></div>
+    <p style="font-size:.8rem;color:var(--light-text);letter-spacing:.1em;text-transform:uppercase;" class="reveal">Productos únicos · Hechos a mano</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-img" style="background:linear-gradient(145deg,#e8d8ec,#c9a8ce);">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#5a3060" stroke-width="1.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        <span class="product-badge">Nuevo</span>
+      </div>
+      <div class="product-info"><div class="product-type">Aretes</div><div class="product-name">Aretes de Resina Floral</div><div class="product-price">$45.000 COP</div></div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img" style="background:linear-gradient(145deg,#d4b8d8,#b48ab9);">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#5a3060" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+      </div>
+      <div class="product-info"><div class="product-type">Anillos</div><div class="product-name">Anillo Bronce & Mostacilla</div><div class="product-price">$38.000 COP</div></div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img" style="background:linear-gradient(145deg,#c5a8cc,#8a5a92);">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div class="product-info"><div class="product-type">Pulseras</div><div class="product-name">Pulsera Artesanal Natural</div><div class="product-price">$52.000 COP</div></div>
+    </div>
+    <div class="product-card reveal">
+      <div class="product-img" style="background:linear-gradient(145deg,#ede0f0,#b48ab9);">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#5a3060" stroke-width="1.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span class="product-badge sale-badge">Sale 30% OFF</span>
+      </div>
+      <div class="product-info"><div class="product-type">Complementos</div><div class="product-name">Collar Resina Pasteles</div><div class="product-price"><s>$65.000</s>$45.500 COP</div></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:3rem;">
+    <p style="font-size:.8rem;color:var(--light-text);margin-bottom:1.2rem;">¿Tienes una pieza en mente? Escríbenos para conocer disponibilidad</p>
+    <a href="#contacto" class="btn-outline">Contáctanos</a>
+  </div>
+</section>
+
+<section id="servicio">
+  <div style="text-align:center;" class="reveal">
+    <p class="section-label">Información importante</p>
+    <h2 class="section-title">Cuida tu <em>encanto</em></h2>
+    <p class="section-subtitle" style="margin:0 auto;">Nuestras piezas están elaboradas en resina con detalles en bronce. Un cuidado especial las hará perdurar.</p>
+  </div>
+  <div class="care-grid">
+    <div class="care-card reveal">
+      <div class="care-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Evita líquidos</h3>
+      <p>Retira tus piezas antes de ducharte, nadar o hacer ejercicio. El agua y los químicos pueden alterar el acabado de la resina y el bronce.</p>
+    </div>
+    <div class="care-card reveal">
+      <div class="care-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+      <h3>Guarda con amor</h3>
+      <p>Almacena tus accesorios en un lugar seco y seguro, preferiblemente en una bolsita o cajita individual para proteger sus detalles.</p>
+    </div>
+    <div class="care-card reveal">
+      <div class="care-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <h3>Manejo cuidadoso</h3>
+      <p>Evita el contacto con perfumes, cremas y productos químicos. El PH de la piel puede generar variaciones en el color de los materiales.</p>
+    </div>
+  </div>
+</section>
+
+<div class="guarantee-banner reveal">
+  <div>
+    <p class="section-label">Respaldo</p>
+    <h2 class="section-title" style="font-size:2rem;">Garantía de <em>6 meses</em></h2>
+    <p>Ofrecemos garantía por defectos de fabricación. Si tu pieza presenta elementos desprendidos o fallas estructurales, te acompañamos con una solución.</p>
+  </div>
+  <a href="#contacto" class="btn-primary">Reportar un caso</a>
+</div>
+
+<section id="faq">
+  <div style="text-align:center;" class="reveal">
+    <p class="section-label">Dudas frecuentes</p>
+    <h2 class="section-title">Preguntas <em>frecuentes</em></h2>
+  </div>
+  <div class="faq-wrap">
+    <div class="faq-item"><button class="faq-q">¿Cuánto tarda en llegar mi pedido? <span>+</span></button><div class="faq-a"><p>Tu pedido será procesado y entregado en un plazo de <strong>3 a 5 días hábiles</strong>. Los tiempos pueden variar según la ciudad y las condiciones logísticas de Interrapidísimo.</p></div></div>
+    <div class="faq-item"><button class="faq-q">¿Hacen envíos a todo Colombia? <span>+</span></button><div class="faq-a"><p>¡Sí! En Bogotá el envío es <strong>totalmente gratis</strong> por compras superiores a $150.000. Para otras ciudades, cubrimos el <strong>30% del costo del envío</strong> en compras superiores a $150.000.</p></div></div>
+    <div class="faq-item"><button class="faq-q">¿Qué métodos de pago aceptan? <span>+</span></button><div class="faq-a"><p>Puedes pagar de forma segura a través de: <strong>PSE, Daviplata, Nequi y B-Bre</strong>.</p></div></div>
+    <div class="faq-item"><button class="faq-q">¿Puedo personalizar mi pedido? <span>+</span></button><div class="faq-a"><p>Actualmente no realizamos personalizaciones. Cada pieza es diseñada cuidadosamente bajo nuestra esencia de marca.</p></div></div>
+    <div class="faq-item"><button class="faq-q">¿Cómo sé el tamaño del producto? <span>+</span></button><div class="faq-a"><p>Cada producto incluye su tamaño y especificaciones en la descripción para que puedas elegir con claridad.</p></div></div>
+    <div class="faq-item"><button class="faq-q">¿Cuál es la política de cambios y devoluciones? <span>+</span></button><div class="faq-a"><p>Solo realizamos cambios por defectos de fabricación dentro del tiempo de garantía (6 meses). Los productos <strong>Sale 30% OFF</strong> no tienen cambio ni devolución.</p></div></div>
+  </div>
+</section>
+
+<section id="envios">
+  <p class="section-label reveal">Logística</p>
+  <h2 class="section-title reveal">Envíos <em>a tu puerta</em></h2>
+  <p class="section-subtitle reveal">Trabajamos con Interrapidísimo para garantizar que tu pedido llegue de forma segura a cualquier rincón de Colombia.</p>
+  <div class="shipping-grid">
+    <div class="ship-card reveal"><div class="ship-num">01</div><h3>Tiempo de entrega</h3><p>3 a 5 días hábiles desde la confirmación de tu pago.</p></div>
+    <div class="ship-card reveal"><div class="ship-num">02</div><h3>Bogotá – Envío gratis</h3><p>En compras superiores a <strong style="color:var(--blush)">$150.000 COP</strong>, el envío es completamente gratuito.</p></div>
+    <div class="ship-card reveal"><div class="ship-num">03</div><h3>Otras ciudades</h3><p>Cubrimos el <strong style="color:var(--blush)">30% del costo</strong> del envío en compras superiores a $150.000.</p></div>
+  </div>
+</section>
+
+<section id="seguimiento">
+  <div style="text-align:center;" class="reveal">
+    <p class="section-label">Seguimiento</p>
+    <h2 class="section-title">Sigue tu <em>pedido</em></h2>
+    <p class="section-subtitle" style="margin:0 auto;">Al ser despachado recibirás el número de guía de Interrapidísimo para rastrear tu compra.</p>
+  </div>
+  <div class="track-steps">
+    <div class="track-step reveal"><div class="track-dot">1</div><h4>Compra confirmada</h4><p>Confirmación al validar el pago.</p></div>
+    <div class="track-step reveal"><div class="track-dot">2</div><h4>Preparación</h4><p>Empacamos tu pieza con cuidado.</p></div>
+    <div class="track-step reveal"><div class="track-dot">3</div><h4>En camino</h4><p>Recibes tu número de guía.</p></div>
+    <div class="track-step reveal"><div class="track-dot">4</div><h4>Entregado</h4><p>Tu encanto llega en 3–5 días hábiles.</p></div>
+  </div>
+</section>
+
+<section id="pagos">
+  <div class="reveal">
+    <p class="section-label">Pagos</p>
+    <h2 class="section-title">Métodos de <em>pago seguros</em></h2>
+    <p class="section-subtitle">Todos los precios están en pesos colombianos (COP) e incluyen los impuestos aplicables.</p>
+  </div>
+  <div class="payment-methods reveal">
+    <div class="pay-pill">PSE</div>
+    <div class="pay-pill">Daviplata</div>
+    <div class="pay-pill">Nequi</div>
+    <div class="pay-pill">B-Bre</div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="reveal">
+    <p class="section-label">Háblanos</p>
+    <h2 class="section-title">¿Tienes alguna <em>pregunta?</em></h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Estamos aquí para ti</h3>
+      <p>Si tienes dudas sobre tu pedido, garantía, envíos o cualquier consulta, escríbenos. Estaremos encantadas de acompañarte.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <p>info@vestidadeencanto.com</p>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <p>Bogotá, Colombia</p>
+      </div>
+      <p style="font-size:.8rem;margin-top:1.5rem;">Consultas: máx. 10 días hábiles<br>Reclamos: máx. 15 días hábiles</p>
+    </div>
+    <form class="contact-form reveal" onsubmit="handleForm(event)">
+      <div class="form-row">
+        <div class="form-field"><label>Nombre</label><input type="text" placeholder="Tu nombre completo" required /></div>
+        <div class="form-field"><label>Correo electrónico</label><input type="email" placeholder="tu@correo.com" required /></div>
+      </div>
+      <div class="form-field">
+        <label>Asunto</label>
+        <select><option>Consulta sobre pedido</option><option>Garantía o devolución</option><option>Información de productos</option><option>Seguimiento de envío</option><option>Otro</option></select>
+      </div>
+      <div class="form-field"><label>Mensaje</label><textarea rows="5" placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea></div>
+      <button type="submit" class="btn-primary" style="align-self:flex-start;">Enviar mensaje</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="logo.png" alt="Vestida de Encanto" class="footer-logo" />
+      <p>Accesorios artesanales hechos a mano que celebran la feminidad en cada detalle. Piezas únicas para mujeres únicas.</p>
+    </div>
+    <div>
+      <h4>Navegación</h4>
+      <ul class="footer-links">
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#productos">Colección</a></li>
+        <li><a href="#servicio">Cuidados</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Compras</h4>
+      <ul class="footer-links">
+        <li><a href="#envios">Envíos</a></li>
+        <li><a href="#pagos">Métodos de pago</a></li>
+        <li><a href="#seguimiento">Seguimiento</a></li>
+        <li><a href="javascript:void(0)" onclick="openModal('modal-garantia')">Garantía</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul class="footer-links">
+        <li><a href="javascript:void(0)" onclick="openModal('modal-terminos')">Términos y Condiciones</a></li>
+        <li><a href="javascript:void(0)" onclick="openModal('modal-datos')">Tratamiento de Datos</a></li>
+        <li><a href="javascript:void(0)" onclick="openModal('modal-reembolsos')">Política de Reembolsos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Vestida de Encanto. Todos los derechos reservados.</p>
+    <div class="footer-legal">
+      <a href="javascript:void(0)" onclick="openModal('modal-terminos')">Términos</a>
+      <a href="javascript:void(0)" onclick="openModal('modal-datos')">Privacidad</a>
+      <a href="javascript:void(0)" onclick="openModal('modal-reembolsos')">Reembolsos</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-terminos">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-terminos')">✕</button>
+    <h2>Términos y Condiciones</h2>
+    <p>Al acceder y utilizar este sitio, el usuario acepta los presentes Términos y Condiciones bajo la legislación colombiana.</p>
+    <p>Los productos son accesorios artesanales. Las variaciones en color, forma o textura son parte de su esencia artesanal y no se consideran defectos.</p>
+    <p><strong>Garantía:</strong> 6 meses por defectos de fabricación (piezas mal terminadas, elementos desprendidos, fallas estructurales).</p>
+    <p><strong>Sale 30% OFF:</strong> Sin cambios, devoluciones ni garantía.</p>
+    <p>Contacto: info@vestidadeencanto.com</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-datos">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-datos')">✕</button>
+    <h2>Tratamiento de Datos Personales</h2>
+    <p>En cumplimiento de la Ley 1581 de 2012. Responsable: Vestida de Encanto · info@vestidadeencanto.com · Bogotá.</p>
+    <p><strong>Datos:</strong> Nombre, dirección, correo, teléfono, compras y navegación.</p>
+    <p><strong>Finalidades:</strong> Procesar pedidos, atención al cliente, comunicaciones comerciales y cumplimiento legal.</p>
+    <p><strong>Derechos:</strong> Conocer, actualizar y suprimir tus datos. Quejas ante la SIC.</p>
+    <p>Consultas: 10 días hábiles · Reclamos: 15 días hábiles · info@vestidadeencanto.com</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-reembolsos">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-reembolsos')">✕</button>
+    <h2>Política de Reembolsos</h2>
+    <p><strong>Aplica por:</strong> defecto de fabricación comprobable o error en el envío.</p>
+    <p><strong>No aplica por:</strong> uso inadecuado, desgaste natural, diferencias artesanales, preferencias personales ni productos Sale.</p>
+    <p><strong>Requisitos:</strong> reportar en los 6 meses de garantía, enviar evidencia fotográfica y comprobante de compra.</p>
+    <p><strong>Tiempo de reembolso aprobado:</strong> 5 a 10 días hábiles.</p>
+    <p>Contacto: info@vestidadeencanto.com</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-garantia">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-garantia')">✕</button>
+    <h2>Garantía de 6 meses</h2>
+    <p>Cubre defectos de fabricación: piezas mal terminadas, elementos desprendidos y fallas estructurales.</p>
+    <p><strong>No cubre:</strong> uso inadecuado, desgaste natural, cambios de color por agua, químicos o PH de la piel.</p>
+    <p>Contacto: info@vestidadeencanto.com</p>
+  </div>
+</div>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 30));
+
+  document.getElementById('hamburgerBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.add('open'));
+  document.getElementById('closeMenuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open'));
+  document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => document.getElementById('mobileMenu').classList.remove('open')));
+
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const isOpen = btn.classList.contains('open');
+      document.querySelectorAll('.faq-q').forEach(b => { b.classList.remove('open'); b.nextElementSibling.style.maxHeight = null; });
+      if (!isOpen) { btn.classList.add('open'); btn.nextElementSibling.style.maxHeight = btn.nextElementSibling.scrollHeight + 'px'; }
+    });
+  });
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+  document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); }));
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function handleForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = '¡Mensaje enviado!';
+    btn.style.background = 'var(--purple)';
+    setTimeout(() => { btn.textContent = 'Enviar mensaje'; btn.style.background = ''; e.target.reset(); }, 3000);
+  }
+</script>
+</body>
+</html>
